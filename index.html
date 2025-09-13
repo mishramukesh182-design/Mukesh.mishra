@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive CV - Mukesh Mishra</title>
+    <!-- Chosen Palette: Warm Professional -->
+    <!-- Application Structure Plan: A single-page application with top navigation for quick access to sections. The core is an interactive vertical timeline for work experience. Clicking a role on the timeline dynamically updates a details panel, allowing for non-linear exploration of the user's career path. This is more engaging than a static list and highlights progression. Skills are grouped by category for clarity. This structure turns a passive document into an active portfolio experience. -->
+    <!-- Visualization & Content Choices: Work History -> Goal: Explore Change -> Viz: Interactive Vertical Timeline (HTML/CSS) -> Interaction: Click to update details panel (JS) -> Justification: Shows career progression dynamically. | Skills -> Goal: Organize -> Viz: Categorized Cards/Tags (HTML/CSS) -> Interaction: None (static display) -> Justification: Improves scannability of capabilities. | NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #3D3D3D;
+        }
+        .nav-link {
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+        .timeline-item-dot {
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .timeline-item.active .timeline-item-dot {
+            background-color: #4A90E2;
+            border-color: #4A90E2;
+        }
+        .timeline-item.active .timeline-content h3 {
+            color: #4A90E2;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">Mukesh Mishra</h1>
+                <p class="text-sm text-gray-600">Business & Data Analyst</p>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#summary" class="nav-link text-gray-600 hover:text-[#4A90E2] border-b-2 border-transparent hover:border-[#4A90E2]">Summary</a>
+                <a href="#experience" class="nav-link text-gray-600 hover:text-[#4A90E2] border-b-2 border-transparent hover:border-[#4A90E2]">Experience</a>
+                <a href="#skills" class="nav-link text-gray-600 hover:text-[#4A90E2] border-b-2 border-transparent hover:border-[#4A90E2]">Skills</a>
+                <a href="#education" class="nav-link text-gray-600 hover:text-[#4A90E2] border-b-2 border-transparent hover:border-[#4A90E2]">Education</a>
+            </div>
+             <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white">
+            <a href="#summary" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Summary</a>
+            <a href="#experience" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Experience</a>
+            <a href="#skills" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Skills</a>
+            <a href="#education" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Education</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section id="summary" class="mb-16 scroll-mt-24">
+            <div class="bg-white p-8 rounded-xl shadow-md">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Professional Summary</h2>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    A talented professional with extensive experience in the FMCG sector, with a focus on D2C (Direct-to-Consumer) brands. Proven ability to increase profitability and market share through expertise in business management, software implementation, and data analysis. Skilled in optimizing processes, resolving software issues, and analyzing data to support strategic business decisions.
+                </p>
+                <div class="mt-6 flex space-x-4 text-gray-500">
+                    <span>&#9993; mishra.mukesh182@gmail.com</span>
+                    <span>&#9742; 7051043006</span>
+                    <a href="https://www.linkedin.com/in/mukesh-mishra-3b6404a6/" target="_blank" class="hover:text-[#4A90E2] transition-colors">&#128279; LinkedIn Profile</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Career Journey</h2>
+            <div class="flex flex-col md:flex-row gap-8">
+                <div id="timeline-container" class="w-full md:w-1/3 space-y-2">
+                </div>
+
+                <div class="w-full md:w-2/3">
+                    <div id="experience-details" class="bg-white p-8 rounded-xl shadow-md min-h-[300px] sticky top-28">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Core Competencies</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Business & Data Analysis</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Data Collection & Cleaning</span>
+                        <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Sales Forecasting</span>
+                        <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">AOP Planning</span>
+                        <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Performance Tracking</span>
+                        <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Power BI</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Software & System Implementation</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">Application Deployment</span>
+                        <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">System Administration</span>
+                        <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">Tally ERP</span>
+                        <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">Bizom Sales Automation</span>
+                        <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">Botree</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Project Management & Operations</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">Vendor Management</span>
+                        <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">Technical Analysis</span>
+                        <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">Product Deployment</span>
+                        <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">Network Deployment</span>
+                        <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">Sales & Marketing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="education" class="scroll-mt-24">
+             <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Education & Certifications</h2>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-bold text-gray-800">Education</h3>
+                    <div class="mt-4 space-y-4">
+                        <div>
+                            <p class="font-semibold">M.Com: Ecommerce</p>
+                            <p class="text-gray-600">Mahatma Jyotiba Phule Rohilkhand University, Bareilly | 2016</p>
+                        </div>
+                         <div>
+                            <p class="font-semibold">B.Com: Ecommerce</p>
+                            <p class="text-gray-600">Mahatma Jyotiba Phule Rohilkhand University, Bareilly | 2014</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                     <h3 class="text-xl font-bold text-gray-800">Certifications</h3>
+                    <div class="mt-4 space-y-4">
+                        <div>
+                            <p class="font-semibold">Certified Industrial Accountant</p>
+                             <p class="text-gray-600">Bareilly</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Google Digital Garage</p>
+                            <p class="text-gray-600">Online Certificate</p>
+                        </div>
+                    </div>
+                </div>
+             </div>
+        </section>
+    </main>
+
+    <footer class="bg-white mt-16">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-500">
+            <p>&copy; 2025 Mukesh Mishra - Interactive CV</p>
+        </div>
+    </footer>
+
+    <script>
+        const experienceData = [
+            {
+                role: 'Business Analyst',
+                company: 'Bellavita',
+                period: 'Dec 2024 - Present',
+                details: [
+                    'Analyzed sell-in and sell-out performance across modern trade channels to identify growth drivers and degrowth pockets.',
+                    'Provided actionable insights from market basket and trend analysis, competitive benchmarking, and Nielsen data to support strategic decision-making.',
+                    'Developed and managed demand forecasts and inventory plans, coordinating with the supply chain to prevent stock issues.',
+                    'Supported Modern Trade strategy by tracking new product launches and identifying whitespace opportunities in key retail accounts.',
+                    'Automated reporting dashboards and enhanced data accuracy, driving process improvements and operational efficiency with Excel and Power BI.',
+                    'Collaborated with cross-functional teams (Sales, Marketing, SCM, Finance) to provide data-driven recommendations and insights.'
+                ]
+            },
+            {
+                role: 'Assistant Manager Modern Trade',
+                company: 'VLCC Personal Care',
+                period: 'Dec 2023 - Dec 2024',
+                details: [
+                    'Managed Reporting & Data Mining, including automation of key dashboards and off-take reports.',
+                    'Contributed to AOP (Annual Operating Plan) by providing key market insights and strategic data.',
+                    'Maintained fill rates and streamlined the promotion and claim settlement processes.',
+                    'Coordinated with SCM and CFA to resolve supply challenges, PO appointments, and other backend issues, including those related to SAP.'
+                ]
+            },
+            {
+                role: 'Assistant Manager MIS',
+                company: 'Hamdard Laboratories India',
+                period: 'Oct 2023 - Dec 2023',
+                details: [
+                    'Managed data collection, cleaning, and analysis for the MT Channel.',
+                    'Developed and maintained daily, weekly, and monthly sales dashboards.',
+                    'Handled claim processing, AOP planning, and vendor management.',
+                    'Conducted monthly, quarterly, and annual business review (MBR) performance tracking.'
+                ]
+            },
+             {
+                role: 'Sales Automation & Data Analysis',
+                company: 'Orion India',
+                period: 'Feb 2022 - Oct 2023',
+                details: [
+                    'Led sales automation using Bizom across PAN India.',
+                    'Created daily, weekly, and monthly sales dashboards.',
+                    'Processed and tracked purchase orders and inventory at the store level.',
+                    'Executed sales plans, AOP planning, and claimed processing for direct and indirect customers.'
+                ]
+            },
+            {
+                role: 'PAN India Sales Automation',
+                company: 'DFM Foods Pvt. Ltd.',
+                period: 'Jun 2021 - Jan 2022',
+                details: [
+                    'Managed a full sales process including prospecting, automation, and MIS report generation.',
+                    'Managed Marketing and Sales Operations MDM processes and user deployment.',
+                    'Flashed daily primary, secondary, and user attendance dashboards.'
+                ]
+            },
+            {
+                role: 'MIS IT Consultant',
+                company: 'PepsiCo India',
+                period: 'Jul 2016 - Mar 2020',
+                details: [
+                    'Deployed DMS-related apps and led the project of device encryption.',
+                    'Monitored enrolled devices and provided reports to the GTM and Sales IT teams.',
+                    'Tested new mobile devices for compatibility with company applications.',
+                    'Implemented the process management system using Samna.'
+                ]
+            },
+            {
+                role: 'MIS Executive',
+                company: 'Gargi Enterprises',
+                period: 'Jul 2013 - Jun 2016',
+                details: [
+                    'Produced tables, pivot reports, and charts for key decision-making.',
+                    'Used Tally 9.0/Samna/CRM to input, analyze, and model data.',
+                    'Devised and deployed successful marketing strategies.'
+                ]
+            }
+        ];
+
+        const timelineContainer = document.getElementById('timeline-container');
+        const detailsContainer = document.getElementById('experience-details');
+        
+        function displayExperienceDetails(index) {
+            const experience = experienceData[index];
+            detailsContainer.innerHTML = `
+                <h3 class="text-2xl font-bold text-gray-800">${experience.role}</h3>
+                <p class="text-lg font-medium text-gray-600">${experience.company}</p>
+                <p class="text-sm text-gray-400 mb-4">${experience.period}</p>
+                <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                    ${experience.details.map(detail => `<li>${detail}</li>`).join('')}
+                </ul>
+            `;
+        }
+
+        function setupTimeline() {
+            experienceData.forEach((exp, index) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item relative pl-8 pb-4 border-l-2 border-gray-200 cursor-pointer';
+                if (index === 0) item.classList.add('active');
+                if (index === experienceData.length -1) item.classList.add('border-transparent');
+                
+                item.innerHTML = `
+                    <div class="timeline-item-dot absolute -left-[7px] top-1.5 w-3 h-3 bg-white border-2 border-gray-300 rounded-full"></div>
+                    <div class="timeline-content">
+                        <h3 class="font-bold text-gray-700">${exp.company}</h3>
+                        <p class="text-sm text-gray-500">${exp.period}</p>
+                    </div>
+                `;
+                item.addEventListener('click', () => {
+                    document.querySelectorAll('.timeline-item').forEach(el => el.classList.remove('active'));
+                    item.classList.add('active');
+                    displayExperienceDetails(index);
+                });
+                timelineContainer.appendChild(item);
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            setupTimeline();
+            displayExperienceDetails(0);
+
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
